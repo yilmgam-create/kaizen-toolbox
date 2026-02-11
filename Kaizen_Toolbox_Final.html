@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kaizen Event 2026: Strategic Toolbox</title>
+    <!-- Lucide Icons for professional appearance -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #002b5c;         /* Deep Navy for authority */
+            --secondary: #0056b3;       /* Professional Blue */
+            --accent: #f97316;          /* WiImprove Orange */
+            --accent-grad: linear-gradient(135deg, #f97316 0%, #fbbf24 100%);
+            --text-main: #1e293b;       /* Slate 800 */
+            --text-muted: #64748b;      /* Slate 500 */
+            --bg-light: #f8fafc;        /* Slate 50 */
+            --border: #e2e8f0;          /* Slate 200 */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-main); 
+            background-color: #ffffff;
+            max-width: 1200px; 
+            margin: 30px auto; 
+            padding: 20px; 
+            scroll-behavior: smooth;
+        }
+        
+        /* Modern Header Layout */
+        .header-container { 
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 30px;
+            margin-bottom: 50px;
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-box {
+            flex-shrink: 0;
+        }
+
+        .placeholder-box {
+            width: 180px;
+            height: 60px;
+            background-color: var(--bg-light);
+            border: 2px dashed var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border-radius: 4px;
+        }
+        
+        h1 { 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0; 
+        }
+
+        .target-box { 
+            background: var(--accent-grad); 
+            color: white; 
+            padding: 10px 20px; 
+            font-weight: 800; 
+            border-radius: 4px; 
+            display: inline-block; 
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(249, 115, 22, 0.3);
+        }
+        
+        h2 { 
+            color: var(--primary); 
+            border-bottom: 3px solid var(--bg-light); 
+            padding-bottom: 12px; 
+            margin-top: 60px; 
+            margin-bottom: 30px;
+            text-transform: uppercase; 
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .heading-icon {
+            color: var(--accent);
+        }
+
+        h3 { 
+            color: var(--primary); 
+            margin-top: 5px; 
+            font-weight: 800; 
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .guideline { 
+            background: var(--bg-light); 
+            border-left: 5px solid var(--accent); 
+            padding: 25px; 
+            border-radius: 0 8px 8px 0; 
+            font-weight: 600; 
+            color: var(--primary);
+            margin-bottom: 40px; 
+            box-shadow: var(--shadow);
+        }
+        
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0 40px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            font-size: 0.95rem; 
+            background: white;
+        }
+
+        th, td { 
+            padding: 18px 24px; 
+            text-align: left; 
+            border-bottom: 1px solid var(--border);
+        }
+
+        th { 
+            background-color: var(--primary); 
+            color: white; 
+            text-transform: uppercase; 
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+        }
+
+        tr:nth-child(even) { background-color: #fafafa; }
+        
+        .tool-link { 
+            font-weight: 700; 
+            color: var(--accent); 
+            text-decoration: none; 
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tool-link:hover { 
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .deep-knowledge-card { 
+            border: 1px solid var(--border); 
+            padding: 35px; 
+            margin-bottom: 40px; 
+            border-radius: 12px; 
+            background: white; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .badge { 
+            background: var(--bg-light); 
+            color: var(--accent); 
+            padding: 6px 14px; 
+            border-radius: 6px; 
+            font-size: 0.75rem; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            margin-bottom: 15px; 
+            display: inline-block; 
+            border: 1px solid var(--border);
+        }
+        
+        .formula-card { 
+            background: var(--primary); 
+            color: #ffffff; 
+            padding: 20px; 
+            border-radius: 8px; 
+            font-family: 'JetBrains Mono', 'Courier New', monospace; 
+            margin: 20px 0; 
+            text-align: center; 
+            font-size: 1.1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .example-box {
+            background: #fff8f1;
+            border: 1px dashed var(--accent);
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .example-icon {
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        /* Visual Flow Styles */
+        .visual-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0;
+            padding: 25px 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .icon-circle {
+            width: 48px;
+            height: 48px;
+            border: 2px solid var(--primary);
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .flow-text {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .flow-line {
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            width: 100%;
+            height: 1.5px;
+            background-color: var(--border);
+            z-index: 0;
+        }
+
+        .flow-step:last-child .flow-line {
+            display: none;
+        }
+
+        .how-to-list {
+            margin: 15px 0 25px;
+            padding-left: 20px;
+            font-size: 0.95rem;
+        }
+
+        .how-to-list li {
+            margin-bottom: 8px;
+        }
+
+        .how-to-list strong {
+            color: var(--primary);
+        }
+
+        .muda-list { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 12px; 
+            list-style: none; 
+            padding: 0; 
+            margin: 15px 0; 
+        }
+
+        .muda-item { 
+            background: #fff; 
+            border: 1px solid var(--border); 
+            padding: 8px 16px; 
+            border-radius: 20px; 
+            font-size: 0.85rem; 
+            font-weight: 700; 
+            color: var(--text-muted); 
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 10px 18px;
+            background-color: var(--bg-light);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .download-btn i { color: var(--accent); }
+        .download-btn:hover i { color: #ffffff; }
+        
+        footer { 
+            margin-top: 80px; 
+            padding-top: 40px; 
+            border-top: 1px solid var(--border); 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .top-row { flex-direction: column; align-items: flex-start; }
+            .visual-flow { flex-direction: column; gap: 20px; }
+            .flow-line { display: none; }
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="top-row">
+            <div class="header-left">
+                <h1>Kaizen Event 2026: Strategic Toolbox</h1>
+            </div>
+            <div class="logo-box">
+                <div class="placeholder-box">Logo Placeholder</div>
+            </div>
+        </div>
+        <div class="target-box">Strategic Goal: -20% IDL & SG&A Cost Base</div>
+    </div>
+
+    <div class="guideline">
+        Kaizen tools are not chosen by preference but by purpose. Each Kaizen Event must select at least one tool aligned with its primary objective to be compliant with the Kaizen 2026 Program.
+    </div>
+
+    <h2><i data-lucide="compass" class="heading-icon"></i> Part 1 – Rapid Orientation (Strategic Selection)</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Objective</th>
+                    <th>Typical Question</th>
+                    <th>Recommended Tool</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Define scope & boundaries</td><td>What exactly are we improving? Where does it start and end?</td><td><a href="#tool-sipoc" class="tool-link">SIPOC</a></td></tr>
+                <tr><td>Master end-to-end flow & waste</td><td>Where is the waste (Muda) in the entire stream?</td><td><a href="#tool-vsm" class="tool-link">VSM</a></td></tr>
+                <tr><td>Understand office/data flow</td><td>How does work really move across roles and systems?</td><td><a href="#tool-makigami" class="tool-link">Makigami</a></td></tr>
+                <tr><td>Understand time & capacity usage</td><td>Where does the time go? Who is overloaded?</td><td><a href="#tool-dilo" class="tool-link">DILO / WILO</a></td></tr>
+                <tr><td>Find systemic root causes</td><td>Why does this problem really happen?</td><td><a href="#tool-fishbone" class="tool-link">Fishbone</a></td></tr>
+                <tr><td>Verify specific root causes</td><td>What is the exact failure point of this single issue?</td><td><a href="#tool-5why" class="tool-link">5-Why</a></td></tr>
+                <tr><td>Create improvement actions</td><td>What should we eliminate, combine, or simplify?</td><td><a href="#tool-ecrs" class="tool-link">ECRS</a></td></tr>
+                <tr><td>Organize digital workspace</td><td>Why is information hard to find or inconsistent?</td><td><a href="#tool-5s" class="tool-link">Digital 5S</a></td></tr>
+                <tr><td>Balance workload & skills</td><td>Who does too much? Who lacks skills?</td><td><a href="#tool-yamazumi" class="tool-link">Yamazumi / Skill Matrix</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2><i data-lucide="list-checks" class="heading-icon"></i> Part 2 – Tool Selection Guide (Confirmation Layer)</h2>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Purpose</th>
+                    <th>Optimal Use Case</th>
+                    <th>Selected Tool</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Boundary Scoping</td><td>Process is unclear or discussions go in circles</td><td><a href="#tool-sipoc" class="tool-link">SIPOC</a></td></tr>
+                <tr><td>Process Mastery</td><td>High levels of waste (Muda) suspected in a linear process</td><td><a href="#tool-vsm" class="tool-link">VSM</a></td></tr>
+                <tr><td>Information Flow</td><td>Many handovers, delays, or unclear interfaces in office environments</td><td><a href="#tool-makigami" class="tool-link">Makigami</a></td></tr>
+                <tr><td>Capacity Optimization</td><td>Complaints about workload or hidden inefficiencies in roles</td><td><a href="#tool-dilo" class="tool-link">DILO / WILO</a></td></tr>
+                <tr><td>Systemic Root Cause</td><td>Multiple suspected causes or complex recurring system errors</td><td><a href="#tool-fishbone" class="tool-link">Fishbone</a></td></tr>
+                <tr><td>Deep Cause Verification</td><td>One clear problem where the cause is not obvious</td><td><a href="#tool-5why" class="tool-link">5-Why</a></td></tr>
+                <tr><td>Action Design</td><td>Analysis is complete and concrete process redesign is required</td><td><a href="#tool-ecrs" class="tool-link">ECRS</a></td></tr>
+                <tr><td>Digital Standardization</td><td>High search time, duplicates, or lack of digital organization</td><td><a href="#tool-5s" class="tool-link">Digital 5S</a></td></tr>
+                <tr><td>Workload Balancing</td><td>Bottlenecks or individual dependencies vs. Takt Time</td><td><a href="#tool-yamazumi" class="tool-link">Yamazumi / Skill Matrix</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2><i data-lucide="book-open" class="heading-icon"></i> Part 3 – Deep Knowledge & Implementation Guide</h2>
+
+    <!-- 1. MAKIGAMI -->
+    <div id="tool-makigami" class="deep-knowledge-card">
+        <span class="badge">Information Flow</span>
+        <h3>1. Makigami Analysis: Mapping Office Work</h3>
+        
+        <div class="visual-flow">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="map"></i></div>
+                <div class="flow-text">MAP CURRENT</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="info"></i></div>
+                <div class="flow-text">ID WASTE</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="git-branch"></i></div>
+                <div class="flow-text">FUTURE FLOW</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle"><i data-lucide="trending-up"></i></div>
+                <div class="flow-text">PCE MEASURE</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A tool specifically for "invisible" office work. It visualizes how information travels across different roles and systems.</p>
+        <p><strong>When to use it?</strong> When office processes feel slow, have too many handovers, or when data often arrives incomplete or incorrect.</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1:</strong> List all roles involved in the process across the top (swim lanes).</li>
+            <li><strong>Step 2:</strong> Map the steps chronologically, showing how information moves between roles.</li>
+            <li><strong>Step 3:</strong> Identify "loops" (rework) and "waiting zones" (handoff delays).</li>
+            <li><strong>Step 4:</strong> Classify activities as Value-Add (VA) or Non-Value-Add (NVA).</li>
+            <li><strong>Step 5:</strong> Design a "Future State" by eliminating, combining, or simplifying steps.</li>
+        </ul>
+
+        <div class="formula-card">PCE (%) = [Value-Add Time / Total Lead Time] × 100</div>
+
+        <div class="example-box">
+            <i data-lucide="timer" class="example-icon"></i>
+            <div>
+                <strong>Note:</strong> In office environments, work often "sits" for 90% of its cycle. Focus on fixing the gaps between people, not the people themselves.
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SIPOC -->
+    <div id="tool-sipoc" class="deep-knowledge-card">
+        <span class="badge">Planning & Scoping</span>
+        <h3>2. SIPOC Framework: Setting the Stage</h3>
+
+        <div class="visual-flow" style="background: #eff6ff;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">S</div>
+                <div class="flow-text">SUPPLIER</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">I</div>
+                <div class="flow-text">INPUT</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">P</div>
+                <div class="flow-text">PROCESS</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">O</div>
+                <div class="flow-text">OUTPUT</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle">C</div>
+                <div class="flow-text">CUSTOMER</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A high-level process map providing a simple "snapshot" of a process from start to finish.</p>
+        <p><strong>When to use it?</strong> At the very start of a Kaizen Event to define the <b>boundaries</b> and align all stakeholders on scope.</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1:</strong> Define the 5-7 high-level steps of the process.</li>
+            <li><strong>Step 2:</strong> Identify the final Output and who the Customer is (internal or external).</li>
+            <li><strong>Step 3:</strong> Identify the necessary Inputs and who the Suppliers are.</li>
+            <li><strong>Step 4:</strong> Define Customer Requirements (quality, timing, format expectations).</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="frame" class="example-icon"></i>
+            <div>
+                <strong>Note:</strong> SIPOC is your shield against "Scope Creep". It clarifies input quality expectations from other teams and prevents misalignment.
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. VSM -->
+    <div id="tool-vsm" class="deep-knowledge-card">
+        <span class="badge">Diagnostics</span>
+        <h3>3. VSM (Value Stream Mapping): End-to-End Flow</h3>
+
+        <div class="visual-flow" style="background: #f0fdf4;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="factory"></i></div>
+                <div class="flow-text">SOURCE</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="workflow"></i></div>
+                <div class="flow-text">VALUE ADD</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle"><i data-lucide="package"></i></div>
+                <div class="flow-text">DELIVERY</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A detailed map that tracks both the flow of material/information and the time it takes to move between steps.</p>
+        <p><strong>When to use it?</strong> When you suspect significant amounts of waste in a linear process or want to see the "Big Picture" of an entire value stream.</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1:</strong> Walk the actual process from end to start (Gemba walk) to see current reality.</li>
+            <li><strong>Step 2:</strong> Record processing times (VA) and waiting times (NVA) at each step.</li>
+            <li><strong>Step 3:</strong> Identify the 8 wastes (Muda) and mark them on the map.</li>
+            <li><strong>Step 4:</strong> Calculate lead time, process time, and Process Cycle Efficiency (PCE).</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="activity" class="example-icon"></i>
+            <div>
+                <strong>Note:</strong> VSM identifies bottlenecks that often just shift from one department to another. It helps solve systemic issues rather than local optimizations.
+            </div>
+        </div>
+
+        <p style="margin-top: 20px; margin-bottom: 10px;"><strong>The 8 Wastes (TIMWOODS):</strong></p>
+        <ul class="muda-list">
+            <li class="muda-item">Transportation</li>
+            <li class="muda-item">Inventory</li>
+            <li class="muda-item">Motion</li>
+            <li class="muda-item">Waiting</li>
+            <li class="muda-item">Overproduction</li>
+            <li class="muda-item">Over-processing</li>
+            <li class="muda-item">Defects</li>
+            <li class="muda-item">Skills (Underutilized Talent)</li>
+        </ul>
+    </div>
+
+    <!-- 4. DILO / WILO -->
+    <div id="tool-dilo" class="deep-knowledge-card">
+        <span class="badge">Capacity & Efficiency</span>
+        <h3>4. DILO / WILO: Day/Week In the Life Of</h3>
+
+        <div class="visual-flow" style="background: #faf5ff;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="clipboard-list"></i></div>
+                <div class="flow-text">LOGGING</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="pie-chart"></i></div>
+                <div class="flow-text">ANALYZE</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle"><i data-lucide="user-plus"></i></div>
+                <div class="flow-text">OPTIMIZE</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A factual log of all activities performed by an individual or role during a workday or week.</p>
+        <p><strong>When to use it?</strong> When staff complain of high workload, or when you need to find capacity for strategic projects by removing administrative "noise".</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1:</strong> Record every activity in 15-30 minute increments for a representative day/week.</li>
+            <li><strong>Step 2:</strong> Categorize as Value-Add (VA) or Non-Value-Add (NVA/Waste).</li>
+            <li><strong>Step 3:</strong> Group activities to find patterns of "firefighting", rework, or searching.</li>
+            <li><strong>Step 4:</strong> Calculate time allocation percentages by category.</li>
+            <li><strong>Step 5:</strong> Identify quick wins and opportunities to eliminate NVA activities.</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="user-check" class="example-icon"></i>
+            <div>
+                <strong>Note:</strong> DILO isn't for monitoring people—it's for monitoring the tasks that prevent people from doing their best work. Focus on system issues, not individual performance.
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. FISHBONE -->
+    <div id="tool-fishbone" class="deep-knowledge-card">
+        <span class="badge">Problem Solving</span>
+        <h3>5. Fishbone (Ishikawa): Finding Root Causes</h3>
+
+        <div class="visual-flow" style="background: #fff1f2;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="help-circle"></i></div>
+                <div class="flow-text">PROBLEM</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="git-branch"></i></div>
+                <div class="flow-text">CATEGORIZE</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="brain-circuit"></i></div>
+                <div class="flow-text">CAUSES</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle"><i data-lucide="check-circle-2"></i></div>
+                <div class="flow-text">VALIDATE</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A brainstorming tool that organizes potential causes of a problem into logical categories (also known as Cause-and-Effect Diagram).</p>
+        <p><strong>When to use it?</strong> When a problem is complex and you want to ensure you're looking at all angles systematically (not just symptoms or human error).</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1:</strong> Write the problem statement at the "head" of the fish.</li>
+            <li><strong>Step 2:</strong> Use the 6M Categories: <strong>Man</strong> (People), <strong>Method</strong> (Process), <strong>Machine</strong> (Technology/Systems), <strong>Material</strong> (Inputs/Data), <strong>Measurement</strong> (Metrics/Controls), <strong>Mother Nature</strong> (Environment/External Factors).</li>
+            <li><strong>Step 3:</strong> Brainstorm specific causes for each category with cross-functional team.</li>
+            <li><strong>Step 4:</strong> Validate causes with data and evidence (not assumptions).</li>
+            <li><strong>Step 5:</strong> Prioritize the most likely root causes for further analysis (5-Why).</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="search" class="example-icon"></i>
+            <div>
+                <strong>Note:</strong> Stop the blame game. Fishbone forces you to look at "Systems", "Processes", and "Environment" before defaulting to human error. Most problems are systemic, not individual.
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. 5-WHY -->
+    <div id="tool-5why" class="deep-knowledge-card">
+        <span class="badge">Verification</span>
+        <h3>6. 5-Why: The Deep Drill-Down</h3>
+
+        <div class="visual-flow" style="background: #fdf2f8;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">1</div>
+                <div class="flow-text">WHY?</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">2</div>
+                <div class="flow-text">WHY?</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">3</div>
+                <div class="flow-text">WHY?</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">4</div>
+                <div class="flow-text">WHY?</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle">5</div>
+                <div class="flow-text">ROOT</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A simple technique of asking "Why?" repeatedly until the fundamental system failure or root cause is found.</p>
+        <p><strong>When to use it?</strong> For focused problems with single causation, or after a Fishbone analysis to drill down into the most likely cause.</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1:</strong> State the problem clearly and specifically.</li>
+            <li><strong>Step 2:</strong> Ask "Why did this happen?" and record the answer based on facts, not assumptions.</li>
+            <li><strong>Step 3:</strong> Take the answer from Step 2 and ask "Why did THAT happen?"</li>
+            <li><strong>Step 4:</strong> Repeat this process 5 times (or more if needed) until you reach a fixable system cause.</li>
+            <li><strong>Step 5:</strong> Verify: If we fix this root cause, will it prevent the problem from recurring?</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="arrow-down-to-dot" class="example-icon"></i>
+            <div>
+                <strong>Note:</strong> If your final "Why" answer is "human error" or "someone forgot", you haven't gone deep enough. The system should prevent the error. Keep asking why the system allowed it to happen.
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. ECRS -->
+    <div id="tool-ecrs" class="deep-knowledge-card">
+        <span class="badge">Optimization Logic</span>
+        <h3>7. ECRS: The Action Logic</h3>
+
+        <div class="visual-flow" style="background: #fffbeb;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="trash-2"></i></div>
+                <div class="flow-text">ELIMINATE</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="combine"></i></div>
+                <div class="flow-text">COMBINE</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="shuffle"></i></div>
+                <div class="flow-text">REARRANGE</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle"><i data-lucide="wand-2"></i></div>
+                <div class="flow-text">SIMPLIFY</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A mandatory sequence of thinking for developing improvement actions. ECRS provides a systematic framework for process redesign.</p>
+        <p><strong>When to use it?</strong> When designing a "Future State" process to ensure the most efficient and effective result. Use after completing current state analysis.</p>
+        <p><strong>How to use it (MUST follow this sequence):</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1 - Eliminate:</strong> Remove any step that adds no value to the customer. Ask: "What happens if we don't do this at all?"</li>
+            <li><strong>Step 2 - Combine:</strong> Merge remaining steps to reduce handovers and interfaces. Ask: "Can these be done together?"</li>
+            <li><strong>Step 3 - Rearrange:</strong> Change the sequence for better flow and efficiency. Ask: "Is this the optimal order?"</li>
+            <li><strong>Step 4 - Simplify:</strong> Make remaining work easier, faster, and less error-prone. Ask: "Can we automate or standardize this?"</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="refresh-cw" class="example-icon"></i>
+            <div>
+                <strong>Critical Rule:</strong> Never automate a wasteful process. Always <b>Eliminate</b> waste first, then <b>Simplify</b> last. Automating waste just makes waste happen faster.
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. DIGITAL 5S -->
+    <div id="tool-5s" class="deep-knowledge-card">
+        <span class="badge">Standardization</span>
+        <h3>8. Digital 5S: Virtual Organization</h3>
+
+        <div class="visual-flow" style="background: #f0fdfa;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">1</div>
+                <div class="flow-text">SORT</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">2</div>
+                <div class="flow-text">SET</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">3</div>
+                <div class="flow-text">SHINE</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle">4</div>
+                <div class="flow-text">STANDARDIZE</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle">5</div>
+                <div class="flow-text">SUSTAIN</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A method for organizing digital workspaces (shared drives, emails, folders) to reduce "Search Waste" and improve information accessibility.</p>
+        <p><strong>When to use it?</strong> When teams waste time finding the "latest version" of files, when folders are cluttered, or when inconsistent naming creates confusion.</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1 - Sort (Seiri):</strong> Delete obsolete files, archive old versions, remove duplicates.</li>
+            <li><strong>Step 2 - Set in Order (Seiton):</strong> Create logical folder structure, define clear hierarchy.</li>
+            <li><strong>Step 3 - Shine (Seiso):</strong> Clean up file names, apply consistent naming conventions.</li>
+            <li><strong>Step 4 - Standardize (Seiketsu):</strong> Document folder structure and naming rules, create templates.</li>
+            <li><strong>Step 5 - Sustain (Shitsuke):</strong> Set monthly cleanup schedule, train new team members, audit compliance.</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="folder-search" class="example-icon"></i>
+            <div>
+                <strong>Business Impact:</strong> If 100 staff spend 10 minutes per day searching for files, you lose 1,000 minutes daily = 4,000 hours/year. Digital 5S converts waste into productive capacity.
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. YAMAZUMI -->
+    <div id="tool-yamazumi" class="deep-knowledge-card">
+        <span class="badge">Workload Balance</span>
+        <h3>9. Yamazumi / Skill Matrix: Balancing Capacity</h3>
+
+        <div class="visual-flow" style="background: #f8fafc;">
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="layers-3"></i></div>
+                <div class="flow-text">TASK STACK</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line"></div>
+                <div class="icon-circle"><i data-lucide="equal"></i></div>
+                <div class="flow-text">TAKT LINE</div>
+            </div>
+            <div class="flow-step">
+                <div class="icon-circle"><i data-lucide="scale"></i></div>
+                <div class="flow-text">BALANCE</div>
+            </div>
+        </div>
+
+        <p><strong>What is it?</strong> A visual stack of tasks for each team member compared against the "Takt Time" (target pace). Combined with Skill Matrix to identify capability gaps.</p>
+        <p><strong>When to use it?</strong> During peak cycles (month-end, year-end) or when certain team members are overwhelmed while others have excess capacity.</p>
+        <p><strong>How to use it:</strong></p>
+        <ul class="how-to-list">
+            <li><strong>Step 1 - Yamazumi Chart:</strong> List all regular tasks and their time requirements per team member.</li>
+            <li><strong>Step 2:</strong> Stack them visually (bar chart) to see total workload distribution.</li>
+            <li><strong>Step 3:</strong> Draw "Takt Line" representing target capacity (e.g., 8 hours/day).</li>
+            <li><strong>Step 4 - Skill Matrix:</strong> Map skills vs. team members (0=none, 1=basic, 2=proficient, 3=expert).</li>
+            <li><strong>Step 5:</strong> Rebalance work based on both capacity availability and skill levels.</li>
+            <li><strong>Step 6:</strong> Identify training needs to eliminate single points of failure.</li>
+        </ul>
+
+        <div class="example-box">
+            <i data-lucide="bar-chart-big" class="example-icon"></i>
+            <div>
+                <strong>Risk Management:</strong> Yamazumi combined with Skill Matrix helps you spot "Single Points of Failure" where only one person knows how to do a critical task. This creates business continuity risk.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div>Standardized Mastery © <strong>KAIZEN 2026 Reference</strong> | Compliance Ready</div>
+        <div class="footer-logo">
+            <div class="placeholder-box" style="width: 100px; height: 30px; font-size: 0.6rem;">Logo</div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
